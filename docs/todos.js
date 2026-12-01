@@ -17,7 +17,7 @@
     return `${s}R$ ${a.toLocaleString("pt-BR", { maximumFractionDigits: 0 })}`;
   };
 
-  const UF = { ac: "Acre", al: "Alagoas", ap: "Amapá", am: "Amazonas", ba: "Bahia", ce: "Ceará", go: "Goiás", ma: "Maranhão", mt: "Mato Grosso", ms: "Mato Grosso do Sul", pa: "Pará", pb: "Paraíba", pe: "Pernambuco", pi: "Piauí", rn: "Rio Grande do Norte", ro: "Rondônia", rr: "Roraima", se: "Sergipe", to: "Tocantins" };
+  const UF = { ac: "Acre", al: "Alagoas", ap: "Amapá", am: "Amazonas", ba: "Bahia", ce: "Ceará", go: "Goiás", ma: "Maranhão", mt: "Mato Grosso", ms: "Mato Grosso do Sul", pa: "Pará", pb: "Paraíba", pe: "Pernambuco", pi: "Piauí", rn: "Rio Grande do Norte", ro: "Rondônia", rr: "Roraima", se: "Sergipe", sp: "São Paulo", to: "Tocantins" };
   const caminho = u => u === "ce" ? "dados/divida.json" : `../quanto-custa-municipios-${u}/dados/divida.json`;
 
   const E = { ano: null, lim: 25, ord: ["dcl", -1], mun: [] };
