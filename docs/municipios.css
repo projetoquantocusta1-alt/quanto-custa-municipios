@@ -51,3 +51,26 @@ main { padding: 20px; }
 .dv-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media(max-width:640px){.dv-grid{grid-template-columns:1fr}}
 #m-divida .kpis{margin:4px 0 2px}
+
+/* ===== Estilo "Impacto" da tela Início: hero escuro + cartões coloridos + acento por tema ===== */
+.pagina[data-pag="inicio"] .hero{ background:#10243A; border:0; border-radius:16px; color:#fff; box-shadow:none; }
+.pagina[data-pag="inicio"] .hero .selo{ color:#F6B4B7; }
+.pagina[data-pag="inicio"] .hero h1{ color:#fff; }
+.pagina[data-pag="inicio"] .hero h1::after{ content:""; display:block; width:88px; height:5px; background:var(--vermelho,#c4161c); border-radius:3px; margin-top:18px; }
+.pagina[data-pag="inicio"] .hero .hero-sub{ color:#B9C6D6; }
+/* a caixa .limite (aviso dos estados) tem fundo próprio claro: mantém texto escuro */
+.pagina[data-pag="inicio"] .hero .btn{ background:var(--vermelho,#c4161c); }
+/* cartões de número coloridos (só os do hero do Início) */
+#i-kpis .kpi{ border:0; box-shadow:none; }
+#i-kpis .kpi .rot{ color:rgba(255,255,255,.92); font-weight:600; }
+#i-kpis .kpi .val{ color:#fff; font-family:var(--mono,"IBM Plex Mono",monospace); }
+#i-kpis .kpi .obs{ color:rgba(255,255,255,.8); }
+#i-kpis .kpi:nth-child(1){ background:#2463A6; }
+#i-kpis .kpi:nth-child(2){ background:#1f3a5c; }
+#i-kpis .kpi:nth-child(3){ background:#D69A32; }
+#i-kpis .kpi:nth-child(4){ background:#c4161c; }
+/* listas da tela Início com acento colorido por tema */
+.pagina[data-pag="inicio"] .grade .visual{ border-top:4px solid #2463A6; }
+.pagina[data-pag="inicio"] .grade .visual:nth-child(2){ border-top-color:#16865D; }
+.pagina[data-pag="inicio"] .grade .visual:nth-child(3){ border-top-color:#D69A32; }
+.pagina[data-pag="inicio"] .grade .visual:nth-child(4){ border-top-color:#c4161c; }
