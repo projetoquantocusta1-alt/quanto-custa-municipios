@@ -74,3 +74,12 @@ main { padding: 20px; }
 .pagina[data-pag="inicio"] .grade .visual:nth-child(2){ border-top-color:#16865D; }
 .pagina[data-pag="inicio"] .grade .visual:nth-child(3){ border-top-color:#D69A32; }
 .pagina[data-pag="inicio"] .grade .visual:nth-child(4){ border-top-color:#c4161c; }
+
+/* ===== "Impacto" nas demais abas: cabeçalho de tabela escuro + acento de marca ===== */
+.ranking thead th{ background:#10243A; color:#fff; border-color:#1f3a5c; }
+.ranking thead th[aria-sort]::after{ color:#F6B4B7; }
+.ranking thead th:first-child{ border-top-left-radius:8px; }
+.ranking thead th:last-child{ border-top-right-radius:8px; }
+/* acento de marca no topo dos blocos e cartões (a tela Início já tem o seu, mais específico) */
+.visual{ border-top:3px solid #10243A; }
+.kpi{ border-top:3px solid #10243A; }
