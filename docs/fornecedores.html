@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fornecedores das prefeituras — Quanto Custa</title>
+<link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Fornecedores das prefeituras — Quanto Custa">
+<meta property="og:description" content="Quem recebe dinheiro das prefeituras do Ceará e de São Paulo: busque uma empresa pelo nome ou CNPJ e veja em quais cidades ela foi paga. Dados do TCE-CE e do TCE-SP.">
+<meta property="og:image" content="https://quantocustaum.com/og.png">
+<meta property="og:url" content="https://quantocustaum.com/quanto-custa-municipios/fornecedores.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Quem recebe dinheiro das prefeituras do Ceará e de São Paulo: busque uma empresa pelo nome ou CNPJ e veja em quais cidades ela foi paga. Dados do TCE-CE e do TCE-SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="tema.css?v=8">
+<link rel="stylesheet" href="municipios.css?v=9">
+<link rel="stylesheet" href="marca/tokens.css?v=1">
+<link rel="stylesheet" href="marca/marca.css?v=1">
+<link rel="stylesheet" href="fornecedores.css?v=1">
+</head>
+<body>
+<aside class="menu" id="menu" aria-label="Menu">
+  <a class="marca" href="https://quantocustaum.com/" title="Voltar ao início do Quanto Custa"><span class="marca-col"><img class="marca-logo" src="marca/logo-horizontal-negativo.svg" alt="Quanto Custa?" width="164" height="30"><small class="marca-sub">Fornecedores · CE e SP</small></span></a>
+  <nav>
+    <a class="hub-link" href="https://quantocustaum.com/">← Todas as esferas</a>
+    <a href="index.html"><button type="button">Prefeituras (Ceará)</button></a>
+    <a href="index.html?uf=sp"><button type="button">Prefeituras (São Paulo)</button></a>
+    <button class="atual" type="button" aria-current="page">Fornecedores</button>
+  </nav>
+  <p class="menu-rodape" id="atualizado"></p>
+</aside>
+<div class="veu" id="veu" hidden></div>
+
+<div class="conteudo">
+  <header class="topo-movel">
+    <button class="hamburguer" id="abrir-menu" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <span class="topo-marca"><img class="marca-logo" src="marca/logo-horizontal-negativo.svg" alt="Quanto Custa?" width="131" height="24"><small>Fornecedores · CE e SP</small></span>
+    <a class="hub-link topo" href="https://quantocustaum.com/">← Início</a>
+  </header>
+
+  <main>
+    <section class="pagina ativa" data-pag="inicio">
+      <div class="hero hero-forn">
+        <div>
+          <p class="selo">Quanto Custa · Fornecedores</p>
+          <h1>Quem recebe o dinheiro das prefeituras?</h1>
+          <p class="hero-sub">Busque uma <strong>empresa pelo nome ou CNPJ</strong> e veja em quais cidades ela foi paga, somando todos os anos. Empenhado, valores de todos os anos.</p>
+          <div class="busca-forn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input id="q" type="search" placeholder="Nome da empresa ou CNPJ" autocomplete="off" enterkeyhint="search">
+          </div>
+        </div>
+        <div class="kpis" id="kpis"></div>
+      </div>
+
+      <div class="aviso-grande" id="aviso-grande">
+        <div class="ag-icone" aria-hidden="true">⚠️</div>
+        <div class="ag-texto">
+          <strong>Por enquanto, só Ceará e São Paulo.</strong>
+          <p>A lista de fornecedores existe só nos estados cujo <b>Tribunal de Contas</b> publica o gasto <b>empresa por empresa</b>: hoje, o <b>TCE-CE</b> (Ceará) e o <b>TCE-SP</b> (São Paulo). Os demais estados vêm do <b>Tesouro Nacional (SICONFI)</b>, que só informa o <b>total por área</b> (saúde, educação…), <b>nunca por empresa</b> — por isso não dá para listar os fornecedores deles. Vamos ligando o Tribunal de Contas de mais estados, um a um, e cada novo entra aqui automaticamente.</p>
+          <p class="ag-priv">Só <b>empresas (com CNPJ)</b>. Por privacidade, pessoas físicas não entram nesta busca nacional. São Paulo ainda está sendo coletado aos poucos — <span id="ag-cidades">as cidades já prontas</span> aparecem; o resto entra nas próximas semanas.</p>
+        </div>
+      </div>
+
+      <article class="visual">
+        <header>
+          <h2 id="lista-titulo">Maiores fornecedores</h2>
+          <span class="dica" id="lista-dica">soma de todos os anos · empenhado · clique numa empresa para ver as cidades</span>
+        </header>
+        <div class="tabela-rolagem">
+          <table class="ranking" id="tab"></table>
+        </div>
+        <button class="btn-sec mais" id="mais" type="button" hidden>Mostrar mais</button>
+        <p class="vazio" id="vazio" hidden></p>
+      </article>
+
+      <p class="limite" id="rodape-fonte"></p>
+    </section>
+  </main>
+</div>
+
+<script src="fornecedores.js?v=1"></script>
+</body>
+</html>
