@@ -41,8 +41,10 @@ async function carregar() {
     const cidadesUf = new Set();
     for (const e of d.empresas || []) {
       let x = porRaiz.get(e.d);
-      if (!x) { x = { d: e.d, n: e.n || "", total: 0, cidades: [] }; porRaiz.set(e.d, x); }
+      if (!x) { x = { d: e.d, n: e.n || "", total: 0, nnotas: 0, cidades: [], anos: {} }; porRaiz.set(e.d, x); }
       if ((e.n || "").length > x.n.length) x.n = e.n;
+      x.nnotas += e.nn || 0;
+      if (e.anos) for (const [y, v] of Object.entries(e.anos)) x.anos[y] = (x.anos[y] || 0) + v;
       for (const [cidade, mil, nn] of e.c || []) {
         x.cidades.push({ cidade, uf: f.uf, mil, n: nn });
         x.total += mil;
@@ -103,22 +105,66 @@ function render() {
   $("#mais").hidden = E.filtradas.length <= E.limite;
 }
 
-function expandir(tr) {
+// detalhe (maiores notas) carregado sob demanda, fatiado pelos 2 primeiros dígitos do CNPJ
+const CACHE = new Map();
+async function fatia(pref) {
+  if (CACHE.has(pref)) return CACHE.get(pref);
+  const p = (async () => {
+    try { const r = await fetch(`dados/forn_det/${pref}.json`, { cache: "no-cache" }); if (!r.ok) throw 0; return await r.json(); }
+    catch { return {}; }
+  })();
+  CACHE.set(pref, p);
+  return p;
+}
+
+function graficoAnos(anos) {
+  const ys = Object.keys(anos).sort();
+  if (ys.length < 2) return "";
+  const max = Math.max(...ys.map(y => anos[y])) || 1;
+  const barras = ys.map(y => {
+    const h = Math.max(3, Math.round(100 * anos[y] / max));
+    return `<div class="ano-col"><div class="ano-barra" style="height:${h}%" title="${y}: ${brlMil(anos[y])}"></div><span class="ano-rot">${y.slice(2)}</span></div>`;
+  }).join("");
+  return `<div class="bloco"><h4>Por ano <small>empenhado · Ceará</small></h4><div class="ano-graf">${barras}</div></div>`;
+}
+
+function notasHTML(lista) {
+  if (!lista || !lista.length)
+    return `<p class="sem-notas">As notas uma a uma só estão disponíveis no Ceará (TCE-SP não publica cada nota).</p>`;
+  return lista.map(([mil, data, cidade, orgao, hist]) =>
+    `<div class="nota">
+       <div class="nota-topo"><span class="nota-val">${brlMil(mil)}</span>
+         <span class="nota-meta">${data ? data.split("-").reverse().join("/") : ""} · ${esc(cidade)}</span></div>
+       <div class="nota-org">${esc(orgao || "")}</div>
+       ${hist ? `<div class="nota-hist">${esc(hist)}…</div>` : ""}
+     </div>`).join("");
+}
+
+async function expandir(tr) {
   const i = +tr.dataset.i, e = E.filtradas[i];
   if (!e) return;
   const aberto = tr.getAttribute("aria-expanded") === "true";
-  // fecha qualquer outra aberta
-  document.querySelectorAll('#tab .cidades').forEach(x => x.remove());
+  document.querySelectorAll('#tab .det').forEach(x => x.remove());
   document.querySelectorAll('#tab .emp[aria-expanded="true"]').forEach(x => x.setAttribute("aria-expanded", "false"));
   if (aberto) return;
   tr.setAttribute("aria-expanded", "true");
-  const linhas = e.cidades.map(c =>
+  const estados = [...new Set(e.cidades.map(c => c.uf))];
+  const cidadesHTML = e.cidades.map(c =>
     `<div class="cid-linha"><span class="cid-nome">${esc(c.cidade)} <span class="uf-tag uf-${c.uf}">${c.uf}</span></span>
        <span class="cid-val">${brlMil(c.mil)} <small>· ${num(c.n)} notas</small></span></div>`).join("");
   const tr2 = document.createElement("tr");
-  tr2.className = "cidades";
-  tr2.innerHTML = `<td></td><td colspan="3"><div class="cidades-cx">${linhas}</div></td>`;
+  tr2.className = "det";
+  tr2.innerHTML = `<td></td><td colspan="3"><div class="det-cx">
+      <div class="det-stats"><b>${brlMil(e.total)}</b> no total · ${num(e.nnotas)} notas · ${e.cidades.length} ${e.cidades.length === 1 ? "cidade" : "cidades"} · ${estados.join(" e ")}</div>
+      ${graficoAnos(e.anos || {})}
+      <div class="bloco"><h4>Maiores notas</h4><div class="notas-area" id="na-${e.d}">carregando…</div></div>
+      <div class="bloco"><h4>Onde recebeu <small>soma de todos os anos</small></h4>${cidadesHTML}</div>
+    </div></td>`;
   tr.after(tr2);
+  // carrega as maiores notas da fatia correspondente
+  const mapa = await fatia(e.d.slice(0, 2));
+  const area = document.getElementById("na-" + e.d);
+  if (area) area.innerHTML = notasHTML(mapa[e.d]);
 }
 
 function buscar() {
