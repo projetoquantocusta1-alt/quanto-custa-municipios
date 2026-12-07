@@ -1,0 +1,33 @@
+{
+ "gerado_em": "2026-12-07",
+ "ok": true,
+ "n_vermelho": 0,
+ "n_amarelo": 4,
+ "vermelho": [],
+ "amarelo": [
+  {
+   "onde": "todos",
+   "quem": "SICONFI × TCE",
+   "o_que": "701 arquivo(s) em que o balancete do TCE difere do gasto do SICONFI — são fontes diferentes, diferença esperada"
+  },
+  {
+   "onde": "todos",
+   "quem": "notas × balancete",
+   "o_que": "133 arquivo(s) de ano fechado com a soma das notas (TCE) diferente do balancete — medições diferentes da mesma fonte, até 50% (a maior: MISSÃO VELHA 2017, -38%)"
+  },
+  {
+   "onde": 2026,
+   "quem": "ano corrente",
+   "o_que": "27 arquivo(s) com o balancete do ano em andamento ainda incompleto"
+  },
+  {
+   "onde": "todos",
+   "quem": "câmara",
+   "o_que": "32 município-ano com diferença entre o gasto declarado da câmara e o pago (o robô já marca 'diferenca')"
+  }
+ ],
+ "conferidos": {
+  "municipios": 184,
+  "arquivos_fornecedores": 1840
+ }
+}
