@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-07",
+ "gerado_em": "2026-12-08",
  "ok": true,
  "n_vermelho": 0,
  "n_amarelo": 4,
@@ -18,12 +18,12 @@
   {
    "onde": 2026,
    "quem": "ano corrente",
-   "o_que": "26 arquivo(s) com o balancete do ano em andamento ainda incompleto"
+   "o_que": "31 arquivo(s) com o balancete do ano em andamento ainda incompleto"
   },
   {
    "onde": "todos",
    "quem": "câmara",
-   "o_que": "32 município-ano com diferença entre o gasto declarado da câmara e o pago (o robô já marca 'diferenca')"
+   "o_que": "33 município-ano com diferença entre o gasto declarado da câmara e o pago (o robô já marca 'diferenca')"
   }
  ],
  "conferidos": {
