@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-07",
+ "gerado_em": "2026-12-10",
  "ok": true,
  "n_vermelho": 0,
  "n_amarelo": 4,
@@ -8,7 +8,7 @@
   {
    "onde": "todos",
    "quem": "SICONFI × TCE",
-   "o_que": "701 arquivo(s) em que o balancete do TCE difere do gasto do SICONFI — são fontes diferentes, diferença esperada"
+   "o_que": "702 arquivo(s) em que o balancete do TCE difere do gasto do SICONFI — são fontes diferentes, diferença esperada"
   },
   {
    "onde": "todos",
@@ -18,12 +18,12 @@
   {
    "onde": 2026,
    "quem": "ano corrente",
-   "o_que": "27 arquivo(s) com o balancete do ano em andamento ainda incompleto"
+   "o_que": "6 arquivo(s) com o balancete do ano em andamento ainda incompleto"
   },
   {
    "onde": "todos",
    "quem": "câmara",
-   "o_que": "32 município-ano com diferença entre o gasto declarado da câmara e o pago (o robô já marca 'diferenca')"
+   "o_que": "31 município-ano com diferença entre o gasto declarado da câmara e o pago (o robô já marca 'diferenca')"
   }
  ],
  "conferidos": {
