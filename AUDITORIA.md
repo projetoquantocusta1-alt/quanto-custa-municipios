@@ -1,6 +1,6 @@
 # Auditoria automática — Municípios (Ceará)
 
-Gerado em: 2026-12-09 (pelo robô, ao fim da coleta)
+Gerado em: 2026-12-10 (pelo robô, ao fim da coleta)
 
 ## Resultado: ✅  TUDO BATE
 
