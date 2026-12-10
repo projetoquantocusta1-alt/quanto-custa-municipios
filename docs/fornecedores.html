@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fornecedores das prefeituras — Quanto Custa</title>
+<title>Fornecedores — o lado investigativo do Quanto Custa</title>
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
-<meta property="og:title" content="Fornecedores das prefeituras — Quanto Custa">
-<meta property="og:description" content="Quem recebe dinheiro das prefeituras do Ceará e de São Paulo: busque uma empresa pelo nome ou CNPJ e veja em quais cidades ela foi paga. Dados do TCE-CE e do TCE-SP.">
+<meta property="og:title" content="Fornecedores — o lado investigativo do Quanto Custa">
+<meta property="og:description" content="Cruzamentos de dados oficiais: empresas pagas pela cota de um deputado que também receberam da campanha dele, e quem recebe das prefeituras. Indícios com fonte, sem lado.">
 <meta property="og:image" content="https://quantocustaum.com/og.png">
 <meta property="og:url" content="https://quantocustaum.com/quanto-custa-municipios/fornecedores.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Quem recebe dinheiro das prefeituras do Ceará e de São Paulo: busque uma empresa pelo nome ou CNPJ e veja em quais cidades ela foi paga. Dados do TCE-CE e do TCE-SP.">
+<meta name="description" content="Cruzamentos de dados oficiais: empresas pagas pela cota de um deputado que também receberam da campanha dele, e quem recebe das prefeituras. Indícios com fonte, sem lado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -21,16 +21,17 @@
 <link rel="stylesheet" href="municipios.css?v=9">
 <link rel="stylesheet" href="marca/tokens.css?v=1">
 <link rel="stylesheet" href="marca/marca.css?v=1">
-<link rel="stylesheet" href="fornecedores.css?v=2">
+<link rel="stylesheet" href="fornecedores.css?v=3">
 </head>
 <body>
 <aside class="menu" id="menu" aria-label="Menu">
-  <a class="marca" href="https://quantocustaum.com/" title="Voltar ao início do Quanto Custa"><span class="marca-col"><img class="marca-logo" src="marca/logo-horizontal-negativo.svg" alt="Quanto Custa?" width="164" height="30"><small class="marca-sub">Fornecedores · CE e SP</small></span></a>
+  <a class="marca" href="https://quantocustaum.com/" title="Voltar ao início do Quanto Custa"><span class="marca-col"><img class="marca-logo" src="marca/logo-horizontal-negativo.svg" alt="Quanto Custa?" width="164" height="30"><small class="marca-sub">Fornecedores · Investigativo</small></span></a>
   <nav>
     <a class="hub-link" href="https://quantocustaum.com/">← Todas as esferas</a>
+    <button class="atual" type="button" data-ver="cruzamento" aria-current="page">Cota × Campanha</button>
+    <button type="button" data-ver="prefeituras" aria-current="false">Quem recebe das prefeituras</button>
     <a href="index.html"><button type="button">Prefeituras (Ceará)</button></a>
     <a href="index.html?uf=sp"><button type="button">Prefeituras (São Paulo)</button></a>
-    <button class="atual" type="button" aria-current="page">Fornecedores</button>
   </nav>
   <p class="menu-rodape" id="atualizado"></p>
 </aside>
@@ -39,12 +40,51 @@
 <div class="conteudo">
   <header class="topo-movel">
     <button class="hamburguer" id="abrir-menu" aria-label="Abrir menu" aria-controls="menu" aria-expanded="false"><span></span><span></span><span></span></button>
-    <span class="topo-marca"><img class="marca-logo" src="marca/logo-horizontal-negativo.svg" alt="Quanto Custa?" width="131" height="24"><small>Fornecedores · CE e SP</small></span>
+    <span class="topo-marca"><img class="marca-logo" src="marca/logo-horizontal-negativo.svg" alt="Quanto Custa?" width="131" height="24"><small>Fornecedores · Investigativo</small></span>
     <a class="hub-link topo" href="https://quantocustaum.com/">← Início</a>
   </header>
 
   <main>
-    <section class="pagina ativa" data-pag="inicio">
+
+    <!-- ============ COTA × CAMPANHA (investigativo) ============ -->
+    <section class="pagina ativa" data-ver="cruzamento">
+      <div class="hero hero-forn">
+        <div>
+          <p class="selo">Quanto Custa · Investigativo</p>
+          <h1>Cota × Campanha</h1>
+          <p class="hero-sub">Empresas que receberam da <strong>cota parlamentar</strong> de um deputado federal e também prestaram serviço pago à <strong>campanha dele</strong>. É um <strong>indício</strong> a partir de dados oficiais — <strong>não é acusação</strong>. Busque por deputado, partido, estado ou empresa.</p>
+          <div class="busca-forn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input id="q-cz" type="search" placeholder="Deputado, partido, UF, empresa ou CNPJ" autocomplete="off" enterkeyhint="search">
+          </div>
+        </div>
+        <div class="kpis" id="kpis-cz"></div>
+      </div>
+
+      <div class="metodo">
+        <div class="metodo-icone" aria-hidden="true">🔎</div>
+        <div class="metodo-texto">
+          <strong>Como ler isto — e o que não é.</strong>
+          <p>Cada linha é um <b>fato verificável</b>: a mesma empresa (mesmo <b>CNPJ</b>) foi paga pela cota do deputado e também pela campanha dele. O casamento é <b>exato</b> (CNPJ da empresa + CPF do político), então a confiança é alta. <b>Isso não quer dizer que haja irregularidade</b> — empresas podem, por lei, prestar serviço às duas pontas. Mostramos a relação e a fonte; a conclusão é de quem lê.</p>
+          <p class="metodo-fontes"><b>Sem lado:</b> aparecem todos os deputados e partidos, sem exceção. <b>Fontes:</b> cota — <a href="https://www.camara.leg.br/transparencia/gastos-parlamentares" target="_blank" rel="noopener">Câmara dos Deputados</a>; campanha — <a href="https://dadosabertos.tse.jus.br/dataset/prestacao-de-contas-eleitorais" target="_blank" rel="noopener">TSE</a> (eleição de 2022). Por privacidade, nenhum CPF é publicado.</p>
+        </div>
+      </div>
+
+      <article class="visual">
+        <header>
+          <h2>Empresas pagas pela cota e pela campanha</h2>
+          <span class="dica">soma de todos os anos do mandato · clique em “Copiar” para levar o dado pronto com a fonte</span>
+        </header>
+        <div class="tabela-rolagem">
+          <table class="ranking ranking-cz" id="tab-cz"></table>
+        </div>
+        <button class="btn-sec mais" id="mais-cz" type="button" hidden>Mostrar mais</button>
+        <p class="vazio" id="vazio-cz" hidden></p>
+      </article>
+    </section>
+
+    <!-- ============ QUEM RECEBE DAS PREFEITURAS (busca municipal) ============ -->
+    <section class="pagina" data-ver="prefeituras">
       <div class="hero hero-forn">
         <div>
           <p class="selo">Quanto Custa · Fornecedores</p>
@@ -81,9 +121,17 @@
 
       <p class="limite" id="rodape-fonte"></p>
     </section>
+
   </main>
 </div>
 
+<div class="modal-cz" id="modal-cz" hidden>
+  <div class="modal-cx" role="dialog" aria-modal="true" aria-label="Detalhe do deputado">
+    <div id="modal-corpo"></div>
+  </div>
+</div>
+
 <script src="fornecedores.js?v=2"></script>
+<script src="forn_cruzamento.js?v=4"></script>
 </body>
 </html>
