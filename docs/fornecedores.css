@@ -94,8 +94,11 @@
 .ranking-cz td, .ranking-cz th { vertical-align: top; }
 .ranking-cz td small { display: block; color: #8192a3; font-size: 12px; margin-top: 2px; font-weight: 400; }
 .ranking-cz td.n, .ranking-cz th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.btn-copiar { border: 1px solid #d9e0e8; background: #fff; color: #10243A; border-radius: 8px; padding: 6px 10px; font: 600 13px "IBM Plex Sans", system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
-.btn-copiar:hover { background: #f2f6fb; border-color: #b9c6d6; }
+.btn-copiar { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #cdddea; background: #f2f8ff; color: #1b4a7a; border-radius: 8px; padding: 6px 12px; font: 600 13px "IBM Plex Sans", system-ui, sans-serif; cursor: pointer; white-space: nowrap; }
+.btn-copiar:hover { background: #e4f0fc; border-color: #9ec2e6; }
+.btn-copiar .bc-ico { font-size: 15px; line-height: 1; color: #2463A6; }
+.btn-copiar.ok { background: #e9f7ee; border-color: #b5e2c4; color: #1d7a3c; }
+.btn-copiar.ok .bc-ico { color: #1d7a3c; }
 
 .metodo { display: flex; gap: 14px; align-items: flex-start; background: #eef5ff; border: 1px solid #cfe0f5; border-radius: 12px; padding: 16px 18px; margin: 18px 0; }
 .metodo-icone { font-size: 22px; line-height: 1; flex: none; }

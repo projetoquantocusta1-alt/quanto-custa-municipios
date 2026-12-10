@@ -66,7 +66,7 @@ function linha(a) {
     <td class="n">${brl(a.vc)}</td>
     <td class="n">${brl(a.vk)}</td>
     <td><button class="btn-copiar" type="button" data-t="${esc(citacao(a.dep, a.pt, a.uf, a, E.ano))}"
-         title="Copiar fonte e dados prontos para citar">Copiar</button></td>
+         title="Copiar citação com fonte, pronta para publicar"><span class="bc-ico" aria-hidden="true">&#10077;</span>Copiar citação</button></td>
   </tr>`;
 }
 
@@ -123,7 +123,7 @@ function blocoEmpresa(dep, pt, uf, e) {
   return `<div class="det-emp">
     <div class="det-emp-top">
       <div><strong>${esc(e.emp)}</strong><small>CNPJ ${fmtCnpj(e.cnpj)}</small></div>
-      <button class="btn-copiar" type="button" data-t="${esc(citacao(dep, pt, uf, e, E.ano))}" title="Copiar fonte e dados">Copiar</button>
+      <button class="btn-copiar" type="button" data-t="${esc(citacao(dep, pt, uf, e, E.ano))}" title="Copiar citação com fonte, pronta para publicar"><span class="bc-ico" aria-hidden="true">&#10077;</span>Copiar citação</button>
     </div>
     <div class="det-tot">
       <span class="t-cota">Cota <b>${brl(e.vc)}</b></span>
@@ -178,8 +178,9 @@ async function main() {
     const c = e.target.closest(".btn-copiar");
     if (c && navigator.clipboard) {
       navigator.clipboard.writeText(c.dataset.t);
-      const o = c.textContent; c.textContent = "Copiado!";
-      setTimeout(() => { c.textContent = o; }, 1400);
+      const o = c.innerHTML; c.classList.add("ok");
+      c.innerHTML = '<span class="bc-ico" aria-hidden="true">&#10003;</span>Citação copiada!';
+      setTimeout(() => { c.innerHTML = o; c.classList.remove("ok"); }, 1600);
     }
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") fecharDetalhe(); });
