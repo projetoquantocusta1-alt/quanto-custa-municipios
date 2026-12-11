@@ -1,6 +1,6 @@
 # Auditoria automática — Municípios (Ceará)
 
-Gerado em: 2026-12-10 (pelo robô, ao fim da coleta)
+Gerado em: 2026-12-11 (pelo robô, ao fim da coleta)
 
 ## Resultado: ✅  TUDO BATE
 
@@ -14,7 +14,7 @@ _Nada. Nenhuma conta deixou de fechar._
 
 - **todos · SICONFI × TCE** — 702 arquivo(s) em que o balancete do TCE difere do gasto do SICONFI — são fontes diferentes, diferença esperada
 - **todos · notas × balancete** — 133 arquivo(s) de ano fechado com a soma das notas (TCE) diferente do balancete — medições diferentes da mesma fonte, até 50% (a maior: MISSÃO VELHA 2017, -38%)
-- **2026 · ano corrente** — 6 arquivo(s) com o balancete do ano em andamento ainda incompleto
+- **2026 · ano corrente** — 7 arquivo(s) com o balancete do ano em andamento ainda incompleto
 - **todos · câmara** — 31 município-ano com diferença entre o gasto declarado da câmara e o pago (o robô já marca 'diferenca')
 
 ## 🟢 Checagens que passaram
