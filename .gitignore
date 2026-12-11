@@ -2,3 +2,12 @@ __pycache__/
 *.pyc
 *.tmp
 .pytest_cache/
+
+# Detalhamento nota a nota do Ceará (notas e fornecedores). É gerado localmente a cada
+# execução do robô (a auditoria e o construir_forn_empresas leem destas pastas), mas NÃO
+# é publicado aqui: deixaria o site pesado demais e o deploy do GitHub Pages estoura o
+# tempo-limite. O detalhamento publicado mora nos repositórios próprios:
+#   quanto-custa-municipios-ce-detalhe            (anos 2023 em diante)
+#   quanto-custa-municipios-ce-detalhe-historico  (anos até 2022)
+docs/dados/f/
+docs/dados/n/

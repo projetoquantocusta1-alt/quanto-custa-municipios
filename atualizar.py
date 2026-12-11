@@ -307,7 +307,11 @@ def montar_site(muns, anos):
             for a in div["anos"]:
                 div_anos.add(int(a))
         gravar(SAIDA / "m" / f"{m['sim']}.json", det)
-        # nota a nota (Câmara e gabinetes) e fornecedores da prefeitura inteira, um arquivo por ano
+        # nota a nota (Câmara e gabinetes) e fornecedores da prefeitura inteira, um arquivo por ano.
+        # Estas pastas (n/ e f/) são geradas localmente a cada execução (a auditoria e o
+        # construir_forn_empresas leem delas), mas NÃO vão para o repositório principal — estão no
+        # .gitignore. O detalhamento publicado mora nos repositórios quanto-custa-municipios-ce-detalhe
+        # e -ce-detalhe-historico, atualizados pelo workflow (ver .github/workflows).
         for a, (notas, forn) in extras.items():
             gravar(SAIDA / "n" / m["sim"] / f"{a}.json", notas)
             gravar(SAIDA / "f" / m["sim"] / f"{a}.json", forn)

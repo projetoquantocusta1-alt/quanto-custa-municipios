@@ -424,13 +424,21 @@ const etqTipo = t => t === "PJ" ? '<span class="etq pj">empresa</span>' : t === 
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
 async function jsonOuNada(url) { try { return await json(url); } catch (e) { return null; } }
 
+/* O detalhamento nota a nota do Ceará (notas de empenho e fornecedores) mora em
+   repositórios próprios, para o site principal ficar leve e publicar rápido:
+   anos recentes num repositório, anos antigos noutro. */
+const CE_DET_RECENTE = "../quanto-custa-municipios-ce-detalhe/dados";
+const CE_DET_HISTORICO = "../quanto-custa-municipios-ce-detalhe-historico/dados";
+const ceDetBase = ano => Number(ano) >= 2023 ? CE_DET_RECENTE : CE_DET_HISTORICO;
+
 async function rExtras(D, a) {
   const k = `${E.sim}/${E.ano}`;
   E.ctx = { D, a };
   if (E.extrasChave !== k) {
     E.extrasChave = k; E.N = E.PF = null; E.limN = 30; E.limPF = 30; E.abertas = new Set();
     $("#n-info").textContent = "Carregando as notas…"; $("#n-tab").innerHTML = ""; $("#pf-tab").innerHTML = "";
-    const [n, f] = await Promise.all([jsonOuNada(`dados/n/${E.sim}/${E.ano}.json`), jsonOuNada(`dados/f/${E.sim}/${E.ano}.json`)]);
+    const base = ceDetBase(E.ano);
+    const [n, f] = await Promise.all([jsonOuNada(`${base}/n/${E.sim}/${E.ano}.json`), jsonOuNada(`${base}/f/${E.sim}/${E.ano}.json`)]);
     if (E.extrasChave !== k) return;
     E.N = n; E.PF = f;
     if (n) {
