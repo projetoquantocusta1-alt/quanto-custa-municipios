@@ -14,7 +14,7 @@
       "Pesquisadores, estudantes e jornalistas: os dados são livres para uso. Pedimos apenas que citem o Quanto Custa como fonte.",
       "Este trabalho é independente e feito com muita dedicação, para que a informação pública seja, de fato, pública.",
       "<b>Por um Brasil mais forte e mais justo.</b>",
-      "<i>— Sociedade do Progresso</i>",
+      "<i>— Matheus Bruno e Fábio Linhares</i>",
     ],
   };
   const SITE = document.currentScript ? document.currentScript.dataset.site || "x" : "x";
