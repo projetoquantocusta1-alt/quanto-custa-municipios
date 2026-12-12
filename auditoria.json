@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-11",
+ "gerado_em": "2026-12-12",
  "ok": true,
  "n_vermelho": 0,
  "n_amarelo": 4,
@@ -18,7 +18,7 @@
   {
    "onde": 2026,
    "quem": "ano corrente",
-   "o_que": "7 arquivo(s) com o balancete do ano em andamento ainda incompleto"
+   "o_que": "8 arquivo(s) com o balancete do ano em andamento ainda incompleto"
   },
   {
    "onde": "todos",
