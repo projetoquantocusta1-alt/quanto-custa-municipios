@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-20",
+ "gerado_em": "2026-12-21",
  "ok": true,
  "n_vermelho": 0,
  "n_amarelo": 4,
@@ -8,7 +8,7 @@
   {
    "onde": "todos",
    "quem": "SICONFI × TCE",
-   "o_que": "692 arquivo(s) em que o balancete do TCE difere do gasto do SICONFI — são fontes diferentes, diferença esperada"
+   "o_que": "690 arquivo(s) em que o balancete do TCE difere do gasto do SICONFI — são fontes diferentes, diferença esperada"
   },
   {
    "onde": "todos",
@@ -18,7 +18,7 @@
   {
    "onde": 2026,
    "quem": "ano corrente",
-   "o_que": "28 arquivo(s) com o balancete do ano em andamento ainda incompleto"
+   "o_que": "31 arquivo(s) com o balancete do ano em andamento ainda incompleto"
   },
   {
    "onde": "todos",
