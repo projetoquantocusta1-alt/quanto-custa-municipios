@@ -228,7 +228,15 @@
   var sel = document.getElementById("f-uf");
   sel.value = uf;
   sel.onchange = function () { location.href = location.pathname + (sel.value === "ce" ? "" : "?uf=" + sel.value); };
-  var s = document.createElement("script"); s.src = ESTADOS[uf]; document.body.appendChild(s);
+  var s = document.createElement("script"); s.src = ESTADOS[uf];
+  // se o site do estado não estiver publicado, avisa em vez de deixar a tela vazia
+  s.onerror = function () {
+    var m = document.querySelector("main"), n = sel.options[sel.selectedIndex].text;
+    var c = document.createElement("div"); c.className = "aviso"; c.setAttribute("role", "status"); c.style.margin = "24px";
+    c.textContent = n + ": página temporariamente fora do ar. Os outros estados funcionam normalmente: escolha outro na lista acima.";
+    (m || document.body).prepend(c);
+  };
+  document.body.appendChild(s);
 })();
 </script>
 <!-- contador de visitas sem cookies e sem dados pessoais (GoatCounter) -->
