@@ -222,13 +222,22 @@
 /* Página única dos municípios: cada estado tem o seu repositório e o seu robô; aqui se escolhe o estado.
    Ceará: app.js deste repositório. Outros estados: o módulo publicado pelo repositório do estado. */
 (function () {
-  var ESTADOS = { todos: "todos.js?v=2", ce: "app.js?v=17", ba: "../quanto-custa-municipios-ba/uf.js?v=9", pb: "../quanto-custa-municipios-pb/uf.js?v=9", pe: "../quanto-custa-municipios-pe/uf.js?v=10", rn: "../quanto-custa-municipios-rn/uf.js?v=9", ma: "../quanto-custa-municipios-ma/uf.js?v=7", pi: "../quanto-custa-municipios-pi/uf.js?v=7", al: "../quanto-custa-municipios-al/uf.js?v=7", se: "../quanto-custa-municipios-se/uf.js?v=7", sp: "../quanto-custa-municipios-sp/uf.js?v=5", go: "../quanto-custa-municipios-go/uf.js?v=5", mt: "../quanto-custa-municipios-mt/uf.js?v=5", ms: "../quanto-custa-municipios-ms/uf.js?v=5", ac: "../quanto-custa-municipios-ac/uf.js?v=5", am: "../quanto-custa-municipios-am/uf.js?v=5", ap: "../quanto-custa-municipios-ap/uf.js?v=5", pa: "../quanto-custa-municipios-pa/uf.js?v=5", ro: "../quanto-custa-municipios-ro/uf.js?v=5", rr: "../quanto-custa-municipios-rr/uf.js?v=5", to: "../quanto-custa-municipios-to/uf.js?v=5", rj: "../quanto-custa-municipios-rj/uf.js?v=2", sc: "../quanto-custa-municipios-sc/uf.js?v=2" };
+  var ESTADOS = { todos: "todos.js?v=2", ce: "app.js?v=18", ba: "../quanto-custa-municipios-ba/uf.js?v=9", pb: "../quanto-custa-municipios-pb/uf.js?v=9", pe: "../quanto-custa-municipios-pe/uf.js?v=10", rn: "../quanto-custa-municipios-rn/uf.js?v=9", ma: "../quanto-custa-municipios-ma/uf.js?v=7", pi: "../quanto-custa-municipios-pi/uf.js?v=7", al: "../quanto-custa-municipios-al/uf.js?v=7", se: "../quanto-custa-municipios-se/uf.js?v=7", sp: "../quanto-custa-municipios-sp/uf.js?v=5", go: "../quanto-custa-municipios-go/uf.js?v=5", mt: "../quanto-custa-municipios-mt/uf.js?v=5", ms: "../quanto-custa-municipios-ms/uf.js?v=5", ac: "../quanto-custa-municipios-ac/uf.js?v=5", am: "../quanto-custa-municipios-am/uf.js?v=5", ap: "../quanto-custa-municipios-ap/uf.js?v=5", pa: "../quanto-custa-municipios-pa/uf.js?v=5", ro: "../quanto-custa-municipios-ro/uf.js?v=5", rr: "../quanto-custa-municipios-rr/uf.js?v=5", to: "../quanto-custa-municipios-to/uf.js?v=5", rj: "../quanto-custa-municipios-rj/uf.js?v=2", sc: "../quanto-custa-municipios-sc/uf.js?v=2" };
   var pedido = new URL(location).searchParams.get("uf");
   var uf = ESTADOS[pedido] ? pedido : "ce";
   var sel = document.getElementById("f-uf");
   sel.value = uf;
   sel.onchange = function () { location.href = location.pathname + (sel.value === "ce" ? "" : "?uf=" + sel.value); };
   var s = document.createElement("script"); s.src = ESTADOS[uf];
+  // ?ipca=0 (vindo das páginas de cada cidade): abre com os valores da época, sem corrigir pela inflação
+  if (new URL(location).searchParams.get("ipca") === "0") {
+    var tentativas = 0, espera = setInterval(function () {      // o painel está pronto quando a lista de anos aparece
+      var c = document.getElementById("f-ipca"), a = document.getElementById("f-ano");
+      if (++tentativas > 150) return clearInterval(espera);
+      if (!a || !a.options.length || !c || !c.onchange) return;
+      clearInterval(espera); c.checked = false; c.onchange({ target: c });
+    }, 100);
+  }
   // se o site do estado não estiver publicado, avisa em vez de deixar a tela vazia
   s.onerror = function () {
     var m = document.querySelector("main"), n = sel.options[sel.selectedIndex].text;

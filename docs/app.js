@@ -652,6 +652,8 @@ async function iniciar() {
   const anos = E.meta.anos.slice().reverse();
   // ano padrão: o mais recente com pelo menos metade dos municípios
   E.ano = String(anos.find(a => (E.meta.cobertura[a] || 0) >= E.meta.total_municipios / 2) || anos[0]);
+  const pedido = new URL(location).searchParams.get("ano");
+  if (anos.some(a => String(a) === pedido)) E.ano = pedido;
   $("#f-ano").innerHTML = anos.map(a => `<option value="${a}">${a}</option>`).join("");
   $("#f-ano").value = E.ano;
   $("#lista-mun").innerHTML = E.res.map(m => `<option value="${esc(titulo(m.nome))}">`).join("");
