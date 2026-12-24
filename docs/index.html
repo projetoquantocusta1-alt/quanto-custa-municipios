@@ -6,7 +6,7 @@
 <title>Quanto gastam a prefeitura e a câmara da sua cidade? — Quanto Custa</title>
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="Quanto gastam a prefeitura e a câmara da sua cidade? — Quanto Custa">
-<meta property="og:description" content="Veja quanto gastam a prefeitura e a câmara municipal em mais de 3.700 cidades de 22 estados, desde 2017: total, por habitante e por vereador. Dados oficiais do Tesouro Nacional e do TCE-CE.">
+<meta property="og:description" content="Veja quanto gastam a prefeitura e a câmara municipal em mais de 5.500 cidades, de todos os estados, desde 2017: total, por habitante e por vereador. Dados oficiais do Tesouro Nacional e do TCE-CE.">
 <meta property="og:image" content="https://quantocustaum.com/og.png">
 <meta property="og:url" content="https://quantocustaum.com/quanto-custa-municipios/">
 <link rel="canonical" href="https://quantocustaum.com/quanto-custa-municipios/">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Veja quanto gastam a prefeitura e a câmara municipal em mais de 3.700 cidades de 22 estados, desde 2017: total, por habitante e por vereador. Dados oficiais do Tesouro Nacional e do TCE-CE.">
+<meta name="description" content="Veja quanto gastam a prefeitura e a câmara municipal em mais de 5.500 cidades, de todos os estados, desde 2017: total, por habitante e por vereador. Dados oficiais do Tesouro Nacional e do TCE-CE.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
@@ -51,7 +51,7 @@
   </header>
 
   <section class="segmentacoes" aria-label="Filtros">
-    <label>Estado<select id="f-uf"><option value="todos">Todos os municípios (só a dívida)</option><option value="ac">Acre</option><option value="al">Alagoas</option><option value="ap">Amapá</option><option value="am">Amazonas</option><option value="ba">Bahia</option><option value="ce">Ceará</option><option value="go">Goiás</option><option value="ma">Maranhão</option><option value="mt">Mato Grosso</option><option value="ms">Mato Grosso do Sul</option><option value="pa">Pará</option><option value="pb">Paraíba</option><option value="pe">Pernambuco</option><option value="pi">Piauí</option><option value="rj">Rio de Janeiro</option><option value="rn">Rio Grande do Norte</option><option value="ro">Rondônia</option><option value="rr">Roraima</option><option value="sc">Santa Catarina</option><option value="sp">São Paulo</option><option value="se">Sergipe</option><option value="to">Tocantins</option></select></label>
+    <label>Estado<select id="f-uf"><option value="todos">Todos os municípios (só a dívida)</option><option value="ac">Acre</option><option value="al">Alagoas</option><option value="ap">Amapá</option><option value="am">Amazonas</option><option value="ba">Bahia</option><option value="ce">Ceará</option><option value="es">Espírito Santo</option><option value="go">Goiás</option><option value="ma">Maranhão</option><option value="mt">Mato Grosso</option><option value="ms">Mato Grosso do Sul</option><option value="mg">Minas Gerais</option><option value="pa">Pará</option><option value="pb">Paraíba</option><option value="pr">Paraná</option><option value="pe">Pernambuco</option><option value="pi">Piauí</option><option value="rj">Rio de Janeiro</option><option value="rn">Rio Grande do Norte</option><option value="rs">Rio Grande do Sul</option><option value="ro">Rondônia</option><option value="rr">Roraima</option><option value="sc">Santa Catarina</option><option value="sp">São Paulo</option><option value="se">Sergipe</option><option value="to">Tocantins</option></select></label>
     <label>Ano<select id="f-ano"></select></label>
     <label class="busca">Município<input id="f-mun" list="lista-mun" type="search" placeholder="Digite o nome da cidade" autocomplete="off"></label>
     <datalist id="lista-mun"></datalist>
@@ -222,7 +222,7 @@
 /* Página única dos municípios: cada estado tem o seu repositório e o seu robô; aqui se escolhe o estado.
    Ceará: app.js deste repositório. Outros estados: o módulo publicado pelo repositório do estado. */
 (function () {
-  var ESTADOS = { todos: "todos.js?v=2", ce: "app.js?v=18", ba: "../quanto-custa-municipios-ba/uf.js?v=9", pb: "../quanto-custa-municipios-pb/uf.js?v=9", pe: "../quanto-custa-municipios-pe/uf.js?v=10", rn: "../quanto-custa-municipios-rn/uf.js?v=9", ma: "../quanto-custa-municipios-ma/uf.js?v=7", pi: "../quanto-custa-municipios-pi/uf.js?v=7", al: "../quanto-custa-municipios-al/uf.js?v=7", se: "../quanto-custa-municipios-se/uf.js?v=7", sp: "../quanto-custa-municipios-sp/uf.js?v=5", go: "../quanto-custa-municipios-go/uf.js?v=5", mt: "../quanto-custa-municipios-mt/uf.js?v=5", ms: "../quanto-custa-municipios-ms/uf.js?v=5", ac: "../quanto-custa-municipios-ac/uf.js?v=5", am: "../quanto-custa-municipios-am/uf.js?v=5", ap: "../quanto-custa-municipios-ap/uf.js?v=5", pa: "../quanto-custa-municipios-pa/uf.js?v=5", ro: "../quanto-custa-municipios-ro/uf.js?v=5", rr: "../quanto-custa-municipios-rr/uf.js?v=5", to: "../quanto-custa-municipios-to/uf.js?v=5", rj: "../quanto-custa-municipios-rj/uf.js?v=2", sc: "../quanto-custa-municipios-sc/uf.js?v=2" };
+  var ESTADOS = { todos: "todos.js?v=3", ce: "app.js?v=18", ba: "../quanto-custa-municipios-ba/uf.js?v=9", pb: "../quanto-custa-municipios-pb/uf.js?v=9", pe: "../quanto-custa-municipios-pe/uf.js?v=10", rn: "../quanto-custa-municipios-rn/uf.js?v=9", ma: "../quanto-custa-municipios-ma/uf.js?v=7", pi: "../quanto-custa-municipios-pi/uf.js?v=7", al: "../quanto-custa-municipios-al/uf.js?v=7", se: "../quanto-custa-municipios-se/uf.js?v=7", sp: "../quanto-custa-municipios-sp/uf.js?v=5", go: "../quanto-custa-municipios-go/uf.js?v=5", mt: "../quanto-custa-municipios-mt/uf.js?v=5", ms: "../quanto-custa-municipios-ms/uf.js?v=5", ac: "../quanto-custa-municipios-ac/uf.js?v=5", am: "../quanto-custa-municipios-am/uf.js?v=5", ap: "../quanto-custa-municipios-ap/uf.js?v=5", pa: "../quanto-custa-municipios-pa/uf.js?v=5", ro: "../quanto-custa-municipios-ro/uf.js?v=5", rr: "../quanto-custa-municipios-rr/uf.js?v=5", to: "../quanto-custa-municipios-to/uf.js?v=5", rj: "../quanto-custa-municipios-rj/uf.js?v=2", sc: "../quanto-custa-municipios-sc/uf.js?v=2", mg: "../quanto-custa-municipios-mg/uf.js?v=1", rs: "../quanto-custa-municipios-rs/uf.js?v=1", pr: "../quanto-custa-municipios-pr/uf.js?v=1", es: "../quanto-custa-municipios-es/uf.js?v=1" };
   var pedido = new URL(location).searchParams.get("uf");
   var uf = ESTADOS[pedido] ? pedido : "ce";
   var sel = document.getElementById("f-uf");
