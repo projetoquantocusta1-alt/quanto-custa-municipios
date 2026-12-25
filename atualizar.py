@@ -190,6 +190,18 @@ def ultimo_quadri_possivel(ano: int, hoje: date) -> int:
     return 0
 
 
+def divida_suspeita(x: dict, ano: int, hoje: date) -> bool:
+    """Lido pela versão antiga, que confundia a coluna vazia de um período futuro com dívida zero: ano aberto dado como
+    encerrado, ou receita zerada. Fica fora do site até ser lido de novo."""
+    if x.get("lido") or not x.get("periodo"):
+        return False
+    fim = x["periodo"] >= (3 if x.get("periodicidade") == "Q" else 2)
+    return not x.get("rcl") or (fim and ano >= hoje.year)
+
+
+VERSAO_FALTA = 2      # 2: pergunta ao extrato de entregas e procura também o relatório simplificado
+
+
 def coletar_rgf(muns, hoje: date, limite_s: float) -> int:
     pasta = BRUTOS / "rgf"
     t0, feitos = time.time(), 0
@@ -205,28 +217,32 @@ def coletar_rgf(muns, hoje: date, limite_s: float) -> int:
             arq = pasta / f"{ibge}.json"
             d = ler(arq, {}) or {}
             atual = d.get(str(ano)) or {}
+            if divida_suspeita(atual, ano, hoje):
+                atual = {}
             fechado = (atual.get("periodicidade") == "Q" and (atual.get("periodo") or 0) >= 3) or \
                       (atual.get("periodicidade") == "S" and (atual.get("periodo") or 0) >= 2)
             if fechado or (ano < hoje.year and (atual.get("periodo") or 0) >= maxp):
                 continue
             if ano == hoje.year and (atual.get("periodo") or 0) >= maxp and atual.get("periodicidade") == "Q":
                 continue
-            if atual.get("falta") and hoje.toordinal() - date.fromisoformat(atual["falta"]).toordinal() < 15:
+            if atual.get("falta") and atual.get("v") == VERSAO_FALTA and hoje.toordinal() - date.fromisoformat(atual["falta"]).toordinal() < 15:
                 continue
             achado = None
             try:
-                achado = siconfi.rgf2(ibge, ano, maxp)
+                ent = siconfi.entregas(ibge, ano)["rgf"]
+                achado = siconfi.rgf2(ibge, ano, ent) if ent else None
             except http.SiteForaDoAr as x:
                 log.error("%s", x)
                 return feitos
             except Exception as x:  # noqa: BLE001
                 log.warning("RGF %s %s %d: %s", m["nome"], ibge, ano, x)
+                continue      # falha de consulta não é falta de entrega
             feitos += 1
             if achado:
                 achado["baixado_em"] = hoje.isoformat()
                 d[str(ano)] = achado
             elif not atual.get("periodo"):
-                d[str(ano)] = {"falta": hoje.isoformat()}
+                d[str(ano)] = {"falta": hoje.isoformat(), "v": VERSAO_FALTA, **({"sem_valores": True} if ent else {})}
             gravar(arq, d)
         log.info("RGF (dívida) %d: pronto", ano)
     return feitos
@@ -252,7 +268,7 @@ def divida_do_municipio(ibge: str):
     rgf = ler(BRUTOS / "rgf" / f"{ibge}.json", {}) or {}
     anos = {}
     for ano_s, x in sorted(rgf.items()):
-        if x.get("falta") or int(ano_s) < config.ANO_INICIAL:
+        if x.get("falta") or int(ano_s) < config.ANO_INICIAL or divida_suspeita(x, int(ano_s), date.today()):
             continue
         fechado = (x.get("periodicidade") == "Q" and (x.get("periodo") or 0) >= 3) or \
                   (x.get("periodicidade") == "S" and (x.get("periodo") or 0) >= 2)

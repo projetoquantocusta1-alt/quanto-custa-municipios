@@ -107,12 +107,43 @@ def _periodo_num(col: str) -> int:
     return int(m.group(1)) if m else -1
 
 
-def ler_rgf2(itens: list[dict]) -> dict | None:
-    """Dívida consolidada do município no período mais recente entregue. None se vier vazio.
-    Pega sempre a coluna do último quadrimestre/semestre presente (o retrato mais novo do ano)."""
+_extratos: dict = {}
+
+
+def ler_extrato(itens: list[dict]) -> dict:
+    """O que a PREFEITURA entregou no ano, pelo extrato de entregas do Tesouro:
+    {"rreo": {bimestre: simplificado?}, "rgf": {(periodicidade, período): simplificado?}}.
+    Só conta relatório homologado (HO) ou retificado (RE)."""
+    out = {"rreo": {}, "rgf": {}}
+    for x in itens:
+        nome, inst = x.get("entregavel") or "", (x.get("instituicao") or "").lower()
+        if x.get("status_relatorio") not in ("HO", "RE") or inst.startswith(("câmara", "camara")):
+            continue
+        simp, p = "simplificado" in nome.lower(), int(x.get("periodo") or 0)
+        if nome.startswith("Relatório Resumido de Execução Orçamentária"):
+            out["rreo"][p] = simp
+        elif nome.startswith("Relatório de Gestão Fiscal"):
+            out["rgf"][(x.get("periodicidade"), p)] = simp
+    return out
+
+
+def entregas(ibge: str, ano: int) -> dict:
+    """Extrato de entregas de um município e ano (guardado durante a execução: serve ao RREO e ao RGF)."""
+    k = (str(ibge), ano)
+    if k not in _extratos:
+        _extratos[k] = ler_extrato(_get("extrato_entregas", {"id_ente": ibge, "an_referencia": ano}))
+    return _extratos[k]
+
+
+def ler_rgf2(itens: list[dict], per: int = 9) -> dict | None:
+    """Dívida consolidada do município no período mais recente entregue. None se vier sem valores.
+    O relatório pode trazer a coluna de um período que ainda não chegou, só com os limites da lei: ela não conta
+    (lida como dívida, virava "dívida zero"). Vale a coluna mais nova até o período do relatório que tenha valor."""
     if not itens:
         return None
-    pmax = max((_periodo_num(x.get("coluna")) for x in itens), default=-1)
+    contas = {v for k, v in CONTAS_RGF2.items() if not k.startswith(("limite", "pct"))}
+    pmax = max((n for x in itens if (n := _periodo_num(x.get("coluna"))) <= per and x.get("cod_conta") in contas
+                and float(x.get("valor") or 0)), default=-1)
     if pmax < 0:
         return None
     val = {x.get("cod_conta"): float(x.get("valor") or 0)
@@ -126,18 +157,17 @@ def ler_rgf2(itens: list[dict]) -> dict | None:
             "limite": g("limite"), "limite_alerta": g("limite_alerta")}
 
 
-def rgf2(ibge: str, ano: int, ate_periodo: int = 3) -> dict | None:
-    """RGF Anexo 02 (dívida) de um município/ano. Procura o retrato mais novo disponível:
-    do quadrimestre 'ate_periodo' para trás; se a cidade entrega semestral, cai para o semestre.
-    Para o primeiro período não entregue, devolve None (a cidade ainda não prestou contas)."""
-    base = {"an_exercicio": ano, "co_tipo_demonstrativo": "RGF", "no_anexo": "RGF-Anexo 02",
-            "co_esfera": "M", "co_poder": "E", "id_ente": ibge}
-    for per in range(ate_periodo, 0, -1):
-        d = ler_rgf2(_get("rgf", {**base, "in_periodicidade": "Q", "nr_periodo": per}))
+def rgf2(ibge: str, ano: int, entregues: dict) -> dict | None:
+    """RGF Anexo 02 (dívida) de um município/ano: o retrato mais novo entre os que o extrato diz que foram entregues.
+    'entregues' = entregas(...)["rgf"]. None se a prefeitura não entregou nenhum."""
+    fim = lambda k: k[1] / (3 if k[0] == "Q" else 2)      # 2º quadrimestre = 0,67 do ano; 1º semestre = 0,5
+    for (periodicidade, per), simp in sorted(entregues.items(), key=lambda kv: -fim(kv[0]))[:3]:
+        d = ler_rgf2(_get("rgf", {"an_exercicio": ano, "in_periodicidade": periodicidade, "nr_periodo": per,
+                                  "co_tipo_demonstrativo": "RGF Simplificado" if simp else "RGF",
+                                  "no_anexo": "RGF-Anexo 02", "co_esfera": "M", "co_poder": "E", "id_ente": ibge}), per)
         if d:
-            return d
-    for per in (2, 1):
-        d = ler_rgf2(_get("rgf", {**base, "in_periodicidade": "S", "nr_periodo": per}))
-        if d:
+            d["lido"] = 2
+            if simp:
+                d["simplificado"] = True
             return d
     return None
