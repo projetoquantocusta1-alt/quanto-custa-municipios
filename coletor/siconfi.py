@@ -110,14 +110,21 @@ def _periodo_num(col: str) -> int:
 _extratos: dict = {}
 
 
+def da_prefeitura(x: dict) -> bool:
+    """O código da cidade traz também a câmara e os consórcios de municípios com sede nela (já foram lidos como se
+    fossem a prefeitura, ou somados a ela). Só vale o que a própria prefeitura assinou."""
+    inst = (x.get("instituicao") or "").strip().lower()
+    return not inst or inst.startswith("prefeitura")
+
+
 def ler_extrato(itens: list[dict]) -> dict:
     """O que a PREFEITURA entregou no ano, pelo extrato de entregas do Tesouro:
     {"rreo": {bimestre: simplificado?}, "rgf": {(periodicidade, período): simplificado?}}.
     Só conta relatório homologado (HO) ou retificado (RE)."""
     out = {"rreo": {}, "rgf": {}}
     for x in itens:
-        nome, inst = x.get("entregavel") or "", (x.get("instituicao") or "").lower()
-        if x.get("status_relatorio") not in ("HO", "RE") or inst.startswith(("câmara", "camara")):
+        nome = x.get("entregavel") or ""
+        if x.get("status_relatorio") not in ("HO", "RE") or not da_prefeitura(x):
             continue
         simp, p = "simplificado" in nome.lower(), int(x.get("periodo") or 0)
         if nome.startswith("Relatório Resumido de Execução Orçamentária"):
@@ -139,6 +146,7 @@ def ler_rgf2(itens: list[dict], per: int = 9) -> dict | None:
     """Dívida consolidada do município no período mais recente entregue. None se vier sem valores.
     O relatório pode trazer a coluna de um período que ainda não chegou, só com os limites da lei: ela não conta
     (lida como dívida, virava "dívida zero"). Vale a coluna mais nova até o período do relatório que tenha valor."""
+    itens = [x for x in itens or [] if da_prefeitura(x)]
     if not itens:
         return None
     contas = {v for k, v in CONTAS_RGF2.items() if not k.startswith(("limite", "pct"))}
