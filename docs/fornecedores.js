@@ -191,8 +191,6 @@ async function iniciar() {
   $("#atualizado").textContent = quando ? "Atualizado em " + quando : "";
   $("#rodape-fonte").innerHTML =
     `Fontes: <b>TCE-CE</b> (Ceará, nota a nota) e <b>TCE-SP</b> (São Paulo, empenhos). Valores somando todos os anos desde 2017, sem correção pela inflação. Só empresas com CNPJ e total acima de R$ 100 mil. ${quando ? "Atualizado em " + quando + "." : ""}`;
-  const spCidades = E.empresas.length ? E.cidades : 0;
-  const ag = $("#ag-cidades"); if (ag) ag.textContent = "as cidades já prontas";
 }
 
 /* eventos */
