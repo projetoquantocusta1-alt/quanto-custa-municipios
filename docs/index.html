@@ -23,8 +23,13 @@
 <link rel="stylesheet" href="style.css?v=5">
 <link rel="stylesheet" href="tema.css?v=9">
 <link rel="stylesheet" href="municipios.css?v=9">
+<link rel="stylesheet" href="brasil.css?v=1">
 <link rel="stylesheet" href="marca/tokens.css?v=1">
 <link rel="stylesheet" href="marca/marca.css?v=1">
+<script>
+/* Sem estado, cidade ou ano no endereço: abre a página do Brasil inteiro. Links antigos (#municipio/…, ?ano=…) continuam no Ceará. */
+(function () { var p = new URL(location).searchParams, h = location.hash; if (!p.get("uf") && !p.get("ano") && (!h || h === "#inicio")) document.documentElement.classList.add("nacional"); })();
+</script>
 </head>
 <body>
 <aside class="menu" id="menu" aria-label="Menu">
@@ -32,6 +37,12 @@
   <nav>
     <a class="hub-link" href="https://quantocustaum.com/" title="Voltar ao início do Quanto Custa">← Todas as esferas</a>
     <a class="hub-link" href="fornecedores.html" title="Quem recebe das prefeituras (Ceará e São Paulo)">🏢 Fornecedores · CE e SP</a>
+    <a class="hub-link so-estado" href="./" title="Buscar uma cidade de qualquer estado">🔎 Todas as cidades</a>
+    <button class="nav-link so-nacional" type="button" data-rolar="#br-estados">Estados</button>
+    <button class="nav-link so-nacional" type="button" data-rolar="#br-maiores">Maiores gastos</button>
+    <button class="nav-link so-nacional" type="button" data-rolar="#br-evolucao">Evolução</button>
+    <a class="hub-link so-nacional" href="?uf=todos">Dívida das prefeituras</a>
+    <button class="nav-link so-nacional" type="button" data-rolar="#br-como">Como calculamos</button>
     <button data-pag="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
     <button data-pag="prefeitos"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Prefeitos</button>
     <button data-pag="camaras"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg>Vereadores e câmaras</button>
@@ -51,7 +62,7 @@
   </header>
 
   <section class="segmentacoes" aria-label="Filtros">
-    <label>Estado<select id="f-uf"><option value="todos">Todos os municípios (só a dívida)</option><option value="ac">Acre</option><option value="al">Alagoas</option><option value="ap">Amapá</option><option value="am">Amazonas</option><option value="ba">Bahia</option><option value="ce">Ceará</option><option value="es">Espírito Santo</option><option value="go">Goiás</option><option value="ma">Maranhão</option><option value="mt">Mato Grosso</option><option value="ms">Mato Grosso do Sul</option><option value="mg">Minas Gerais</option><option value="pa">Pará</option><option value="pb">Paraíba</option><option value="pr">Paraná</option><option value="pe">Pernambuco</option><option value="pi">Piauí</option><option value="rj">Rio de Janeiro</option><option value="rn">Rio Grande do Norte</option><option value="rs">Rio Grande do Sul</option><option value="ro">Rondônia</option><option value="rr">Roraima</option><option value="sc">Santa Catarina</option><option value="sp">São Paulo</option><option value="se">Sergipe</option><option value="to">Tocantins</option></select></label>
+    <label>Estado<select id="f-uf"><option value="brasil">Brasil inteiro (página inicial)</option><option value="todos">Todos os municípios (só a dívida)</option><option value="ac">Acre</option><option value="al">Alagoas</option><option value="ap">Amapá</option><option value="am">Amazonas</option><option value="ba">Bahia</option><option value="ce">Ceará</option><option value="es">Espírito Santo</option><option value="go">Goiás</option><option value="ma">Maranhão</option><option value="mt">Mato Grosso</option><option value="ms">Mato Grosso do Sul</option><option value="mg">Minas Gerais</option><option value="pa">Pará</option><option value="pb">Paraíba</option><option value="pr">Paraná</option><option value="pe">Pernambuco</option><option value="pi">Piauí</option><option value="rj">Rio de Janeiro</option><option value="rn">Rio Grande do Norte</option><option value="rs">Rio Grande do Sul</option><option value="ro">Rondônia</option><option value="rr">Roraima</option><option value="sc">Santa Catarina</option><option value="sp">São Paulo</option><option value="se">Sergipe</option><option value="to">Tocantins</option></select></label>
     <label>Ano<select id="f-ano"></select></label>
     <label class="busca">Município<input id="f-mun" list="lista-mun" type="search" placeholder="Digite o nome da cidade" autocomplete="off"></label>
     <datalist id="lista-mun"></datalist>
@@ -60,6 +71,66 @@
   <p class="aviso" id="aviso" hidden></p>
 
   <main>
+    <!-- BRASIL INTEIRO: página inicial -->
+    <section class="pagina brasil" data-pag="brasil">
+      <div class="destaque">
+        <p class="selo">Prefeituras e câmaras · 26 estados · 5.569 cidades</p>
+        <h1>Quanto gastam a prefeitura e a câmara da sua cidade?</h1>
+        <p class="hero-sub">Procure a sua cidade e veja quanto ela gasta, quanto custa cada vereador e como ela se compara com cidades do mesmo tamanho. Dados oficiais, corrigidos pela inflação.</p>
+        <form class="busca-grande" id="br-form" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+          <input id="br-q" type="search" placeholder="Cidade ou estado" autocomplete="off" aria-label="Buscar cidade ou estado" role="combobox" aria-expanded="false" aria-controls="br-lista" aria-autocomplete="list">
+          <button type="submit">Buscar</button>
+          <div id="br-lista" role="listbox" aria-label="Cidades encontradas" hidden></div>
+        </form>
+        <p class="br-chips"><span>Exemplos:</span><a href="?uf=sp#municipio/3550308" data-cidade="SP/3550308">São Paulo</a><a href="?uf=rj#municipio/3304557" data-cidade="RJ/3304557">Rio de Janeiro</a><a href="?uf=ba#municipio/2927408" data-cidade="BA/2927408">Salvador</a><a href="?uf=ce#municipio/057" data-cidade="CE/057">Fortaleza</a><a href="?uf=am#municipio/1302603" data-cidade="AM/1302603">Manaus</a><a href="?uf=pr#municipio/4106902" data-cidade="PR/4106902">Curitiba</a></p>
+      </div>
+      <article class="visual" id="br-cidade" aria-live="polite" hidden></article>
+      <div class="kpis" id="br-kpis"></div>
+
+      <article class="visual" id="br-estados"><header><h2>Estado por estado</h2><span class="dica">gastos de <span class="br-ano">2025</span>, em valores de hoje</span></header>
+        <div class="br-filtros"><label>O que mostrar<select id="br-med"><option value="camara_hab">Câmara, por habitante</option><option value="camara_ver">Câmara, por vereador</option><option value="total_hab">Prefeitura e câmara, por habitante</option><option value="nota">Nota das contas</option></select></label></div>
+        <p class="sub" id="br-med-exp"></p>
+        <div class="br-estados"><div><div id="br-mapa"></div><p id="br-dica"></p></div><div class="br-tab" tabindex="0" role="region" aria-label="Tabela dos estados"><table id="br-est"></table></div></div>
+      </article>
+
+      <article class="visual" id="br-maiores"><header><h2>Quem gasta mais</h2><span class="dica" id="br-t-n"></span></header>
+        <div class="br-filtros"><label>O que comparar<select id="br-t-med"><option value="camara_hab">Câmara, por habitante</option><option value="camara_ver">Câmara, por vereador</option><option value="total_hab">Prefeitura e câmara, por habitante</option><option value="divida_pct">Dívida, em % da receita</option></select></label>
+          <label>Tamanho da cidade<select id="br-t-porte"><option value="capitais">Capitais</option><option value="p5">Mais de 500 mil moradores</option><option value="p4">De 100 mil a 500 mil</option><option value="p3">De 50 mil a 100 mil</option><option value="p2">De 10 mil a 50 mil</option><option value="p1">Até 10 mil</option><option value="todas">Todas as cidades</option></select></label>
+          <label>Estado<select id="br-t-uf"><option value="">Todos os estados</option></select></label></div>
+        <p class="sub" id="br-t-exp"></p>
+        <ol class="br-top" id="br-top"></ol>
+        <button class="btn-sec mais" id="br-t-mais" type="button" hidden>Mostrar mais</button>
+      </article>
+
+      <article class="visual" id="br-evolucao"><header><h2>Está gastando mais ou menos?</h2><span class="dica">por habitante, na cidade do meio, sem o efeito da inflação</span></header>
+        <div class="br-duas">
+          <div class="br-comp"><h3>Só a câmara municipal</h3><div class="br-g"><canvas id="br-g-cam" role="img" aria-label="Gasto das câmaras por habitante, ano a ano"></canvas></div><p class="sub" id="br-g-cam-t"></p></div>
+          <div class="br-comp"><h3>Prefeitura e câmara</h3><div class="br-g"><canvas id="br-g-tot" role="img" aria-label="Gasto das prefeituras e câmaras por habitante, ano a ano"></canvas></div><p class="sub" id="br-g-tot-t"></p></div>
+        </div>
+        <p class="sub">Sempre as mesmas <span id="br-serie-n">—</span> cidades, que têm valor confiável em todos os anos. Parte do salto de 2022 vem da contagem de moradores: o Censo encontrou menos gente do que se estimava em muitas cidades, e dividir por menos gente aumenta o valor por habitante.</p>
+      </article>
+
+      <article class="visual"><header><h2>Mais sobre as cidades</h2></header><div class="br-links">
+        <a href="?uf=ce"><b>Ceará, nota por nota</b>No Ceará há mais detalhe: gabinete do prefeito, vereadores, quem recebeu e cada nota de empenho.</a>
+        <a href="fornecedores.html"><b>Quem recebe das prefeituras</b>Empresas e pessoas pagas pelas prefeituras do Ceará e de São Paulo.</a>
+        <a href="?uf=todos"><b>Dívida das prefeituras</b>A lista do país inteiro e quem passou do limite da lei.</a>
+        <a href="/indice/?aba=cidades"><b>Nota das contas</b>Quais cidades entregam as contas no prazo e com números que fecham.</a>
+        <a href="/quanto-custa-emendas/"><b>Emendas</b>Quanto cada cidade recebeu de deputados e senadores.</a>
+        <a href="/cidades/"><b>Lista de todas as cidades</b>Uma página simples para cada cidade, estado por estado.</a>
+      </div></article>
+
+      <article class="visual" id="br-como"><header><h2>Como calculamos</h2></header><ul>
+        <li><b>De onde vem:</b> do relatório que cada prefeitura entrega ao Tesouro Nacional (Siconfi). No Ceará, do Tribunal de Contas do Estado (TCE-CE).</li>
+        <li><b>O que é o gasto:</b> o valor empenhado, ou seja, reservado para pagamento no ano. São os números declarados pela própria prefeitura.</li>
+        <li><b>Câmara:</b> é a casa inteira: salário dos vereadores, servidores, assessores e despesas. Por isso o valor por vereador não é o salário dele.</li>
+        <li><b>Ano mostrado:</b> o último em que pelo menos 90% das cidades entregaram o ano completo. O ano mais novo, ainda parcial, está no painel de cada estado.</li>
+        <li><b>Valores com cara de erro:</b> câmara zerada, gasto por morador impossível ou câmara acima de 10% de tudo o que a cidade gasta ficam fora das somas e das listas.</li>
+        <li><b>Cidade do meio:</b> é a mediana. Metade das cidades gasta mais e metade gasta menos. Uma cidade muito fora do normal não distorce esse número.</li>
+        <li><b>Brasília:</b> não aparece, porque o Distrito Federal não tem prefeitura nem câmara municipal.</li>
+      </ul></article>
+    </section>
+
     <!-- INÍCIO -->
     <section class="pagina" data-pag="inicio">
       <div class="hero">
@@ -222,12 +293,12 @@
 /* Página única dos municípios: cada estado tem o seu repositório e o seu robô; aqui se escolhe o estado.
    Ceará: app.js deste repositório. Outros estados: o módulo publicado pelo repositório do estado. */
 (function () {
-  var ESTADOS = { todos: "todos.js?v=3", ce: "app.js?v=18", ba: "../quanto-custa-municipios-ba/uf.js?v=12", pb: "../quanto-custa-municipios-pb/uf.js?v=12", pe: "../quanto-custa-municipios-pe/uf.js?v=13", rn: "../quanto-custa-municipios-rn/uf.js?v=12", ma: "../quanto-custa-municipios-ma/uf.js?v=10", pi: "../quanto-custa-municipios-pi/uf.js?v=10", al: "../quanto-custa-municipios-al/uf.js?v=10", se: "../quanto-custa-municipios-se/uf.js?v=10", sp: "../quanto-custa-municipios-sp/uf.js?v=8", go: "../quanto-custa-municipios-go/uf.js?v=8", mt: "../quanto-custa-municipios-mt/uf.js?v=8", ms: "../quanto-custa-municipios-ms/uf.js?v=8", ac: "../quanto-custa-municipios-ac/uf.js?v=8", am: "../quanto-custa-municipios-am/uf.js?v=8", ap: "../quanto-custa-municipios-ap/uf.js?v=8", pa: "../quanto-custa-municipios-pa/uf.js?v=8", ro: "../quanto-custa-municipios-ro/uf.js?v=8", rr: "../quanto-custa-municipios-rr/uf.js?v=8", to: "../quanto-custa-municipios-to/uf.js?v=8", rj: "../quanto-custa-municipios-rj/uf.js?v=5", sc: "../quanto-custa-municipios-sc/uf.js?v=5", mg: "../quanto-custa-municipios-mg/uf.js?v=4", rs: "../quanto-custa-municipios-rs/uf.js?v=4", pr: "../quanto-custa-municipios-pr/uf.js?v=4", es: "../quanto-custa-municipios-es/uf.js?v=4" };
+  var ESTADOS = { brasil: "brasil.js?v=1", todos: "todos.js?v=3", ce: "app.js?v=18", ba: "../quanto-custa-municipios-ba/uf.js?v=12", pb: "../quanto-custa-municipios-pb/uf.js?v=12", pe: "../quanto-custa-municipios-pe/uf.js?v=13", rn: "../quanto-custa-municipios-rn/uf.js?v=12", ma: "../quanto-custa-municipios-ma/uf.js?v=10", pi: "../quanto-custa-municipios-pi/uf.js?v=10", al: "../quanto-custa-municipios-al/uf.js?v=10", se: "../quanto-custa-municipios-se/uf.js?v=10", sp: "../quanto-custa-municipios-sp/uf.js?v=8", go: "../quanto-custa-municipios-go/uf.js?v=8", mt: "../quanto-custa-municipios-mt/uf.js?v=8", ms: "../quanto-custa-municipios-ms/uf.js?v=8", ac: "../quanto-custa-municipios-ac/uf.js?v=8", am: "../quanto-custa-municipios-am/uf.js?v=8", ap: "../quanto-custa-municipios-ap/uf.js?v=8", pa: "../quanto-custa-municipios-pa/uf.js?v=8", ro: "../quanto-custa-municipios-ro/uf.js?v=8", rr: "../quanto-custa-municipios-rr/uf.js?v=8", to: "../quanto-custa-municipios-to/uf.js?v=8", rj: "../quanto-custa-municipios-rj/uf.js?v=5", sc: "../quanto-custa-municipios-sc/uf.js?v=5", mg: "../quanto-custa-municipios-mg/uf.js?v=4", rs: "../quanto-custa-municipios-rs/uf.js?v=4", pr: "../quanto-custa-municipios-pr/uf.js?v=4", es: "../quanto-custa-municipios-es/uf.js?v=4" };
   var pedido = new URL(location).searchParams.get("uf");
-  var uf = ESTADOS[pedido] ? pedido : "ce";
+  var uf = document.documentElement.classList.contains("nacional") ? "brasil" : ESTADOS[pedido] && pedido !== "brasil" ? pedido : "ce";
   var sel = document.getElementById("f-uf");
   sel.value = uf;
-  sel.onchange = function () { location.href = location.pathname + (sel.value === "ce" ? "" : "?uf=" + sel.value); };
+  sel.onchange = function () { location.href = location.pathname + (sel.value === "brasil" ? "" : "?uf=" + sel.value); };
   var s = document.createElement("script"); s.src = ESTADOS[uf];
   // ?ipca=0 (vindo das páginas de cada cidade): abre com os valores da época, sem corrigir pela inflação
   if (new URL(location).searchParams.get("ipca") === "0") {
@@ -245,7 +316,8 @@
     c.textContent = n + ": página temporariamente fora do ar. Os outros estados funcionam normalmente: escolha outro na lista acima.";
     (m || document.body).prepend(c);
   };
-  document.body.appendChild(s);
+  if (uf !== "brasil") document.body.appendChild(s);
+  else { var m = document.createElement("script"); m.src = "vendor/mapa-brasil.js"; m.onload = function () { document.body.appendChild(s); }; document.body.appendChild(m); }
 })();
 </script>
 <!-- contador de visitas sem cookies e sem dados pessoais (GoatCounter) -->
